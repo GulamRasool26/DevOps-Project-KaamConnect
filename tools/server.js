@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // tools/server.js — serves the built pages over HTTP, the twelve-factor way:
-// III config from the environment VII binds the port it is given
-// VI keeps nothing between requests IX starts fast, stops cleanly
-// XI logs are one line per event, on standard output
+//   III config from the environment        VII binds the port it is given
+//   VI   keeps nothing between requests    IX   starts fast, stops cleanly
+//   XI   logs are one line per event, on standard output
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +20,7 @@ function createServer(config) {
       method: req.method, path: req.url, status: res.statusCode,
       ms: Date.now() - started,
     }));
+
     const { pathname } = new URL(req.url, 'http://localhost');
     if (pathname === '/health') {
       res.writeHead(200, { 'content-type': 'application/json' });
