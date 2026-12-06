@@ -30,15 +30,8 @@ test: build ## run the test suite against what was built
 
 package: test ## produce the versioned artifact
 	npm pack
-<<<<<<< HEAD
-
 serve: build ## run the site as a service (settings from the environment)
 	node tools/server.js
-
-=======
-serve: build ## run the site as a service
-	node tools/server.js
->>>>>>> ead76b8 (Serve the site, config from the environment)
 clean: ## remove all generated files
 	rm -rf $(OUT_DIR) coverage *.tgz
 
