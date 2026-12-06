@@ -12,4 +12,5 @@ function loadConfig(env = process.env) {
     appEnv: env.APP_ENV || 'development',
   };
 }
+
 module.exports = { loadConfig };
