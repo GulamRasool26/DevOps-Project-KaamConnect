@@ -62,10 +62,18 @@ function start(config) {
 }
 
 // Stop taking new connections, let requests in flight finish, then exit.
+
 function shutdown(server, signal) {
   log({ msg: 'shutting down', signal });
-  server.close(() => log({ msg: 'stopped' }));
+
+  server.close(() => {
+    log({ msg: 'stopped' });
+  });
+
+  // Close remaining connections so shutdown can complete.
+  server.closeAllConnections();
 }
+
 
 module.exports = { createServer, start, shutdown };
 
