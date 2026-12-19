@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // tools/build.js — renders one Markdown source into one HTML page.
-// Called by the Makefile: npm run build -- src/notes.md out/notes.html
+// Called by the Makefile:  npm run build -- src/notes.md out/notes.html
 const fs = require('fs');
 const path = require('path');
 const MarkdownIt = require('markdown-it');
+
 const md = new MarkdownIt({ html: false, linkify: true, typographer: true });
 
 // The part worth testing: Markdown text in, a complete HTML page out.
 function renderPage(markdown, title) {
- return `<!doctype html>
+  return `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
 <title>${title}</title>
