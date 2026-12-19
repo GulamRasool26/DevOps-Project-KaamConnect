@@ -1,7 +1,7 @@
 {
-  "name": "@gulamrasool26/devops-pipeline",
+  "name": "devops-pipeline",
   "version": "1.2.0",
-  "description": "A Markdown to HTML build tool",
+  "description": "Renders the course Markdown sources into HTML pages.",
   "main": "tools/build.js",
   "bin": {
     "devops-build": "tools/build.js"
@@ -11,23 +11,13 @@
     "README.md"
   ],
   "scripts": {
+    "start": "node tools/server.js",
     "build": "node tools/build.js",
-    "test": "node --test test/*.test.js",
-    "lint": "eslint .",
-    "start": "node tools/server.js"
+    "test": "node --test",
+    "lint": "eslint ."
   },
-  "keywords": [
-    "markdown",
-    "html",
-    "build-tool"
-  ],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
     "markdown-it": "^15.0.3"
-  },
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

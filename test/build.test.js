@@ -17,3 +17,10 @@ test('every page is real HTML and not raw Markdown', () => {
     assert.doesNotMatch(html, /^# /m);
   }
 });
+// The third test students are asked to add in Section 5.5.
+// Accept any assertion that fails on a zero-byte page; this is one way.
+test('no page is empty', () => {
+  for (const p of pages) {
+    assert.ok(fs.statSync('out/' + p).size > 0, p + ' is empty');
+  }
+});
