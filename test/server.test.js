@@ -79,3 +79,18 @@ test('a database error is a 500, not a crash', async () => {
   shutdown(s, 'test');
   await once(s, 'close');
 });
+
+test('shutdown closes the database counter when present', async () => {
+  let ended = false;
+  let resolveEnd;
+  const endCalled = new Promise((resolve) => { resolveEnd = resolve; });
+  const counter = {
+    hit: async () => 1,
+    end: () => { ended = true; resolveEnd(); },
+  };
+  const s = start({ port: 0, siteDir: os.tmpdir(), appEnv: 'test' }, counter);
+  await once(s, 'listening');
+  shutdown(s, 'test', counter);
+  await Promise.all([once(s, 'close'), endCalled]);
+  assert.strictEqual(ended, true);
+});
