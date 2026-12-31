@@ -94,3 +94,13 @@ test('shutdown closes the database counter when present', async () => {
   await Promise.all([once(s, 'close'), endCalled]);
   assert.strictEqual(ended, true);
 });
+
+test('the banner is shown on the home page, as text', async () => {
+  const s = start({ port: 0, siteDir: os.tmpdir(), appEnv: 'test',
+    banner: 'Tests & <b>trials</b>' });
+  await once(s, 'listening');
+  const res = await fetch(`http://localhost:${s.address().port}/`);
+  assert.match(await res.text(), /Tests &amp; &lt;b>trials/);
+  shutdown(s, 'test');
+  await once(s, 'close');
+});
