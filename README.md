@@ -45,6 +45,29 @@ Individual targets:
 
        docker compose down
 
+## Kubernetes Deployment (Minikube)
+
+1. Load the application and PostgreSQL images into Minikube (never use `:latest`):
+
+       minikube image load devops-site:1.3.1
+       minikube image load postgres:18-alpine
+
+2. Create the `site-db` Secret from your local `.env` (never commit `.env` or password values):
+
+       kubectl create secret generic site-db --from-env-file=.env
+
+3. Deploy PostgreSQL and the site Deployment + Service:
+
+       kubectl apply -f k8s/db.yaml
+       kubectl rollout status deployment/db
+       kubectl apply -f k8s/site.yaml
+       kubectl rollout status deployment/site
+
+4. Check for configuration drift and perform zero-downtime rolling restarts:
+
+       kubectl diff -f k8s/site.yaml
+       kubectl rollout restart deployment/site
+
 ## Project Structure
 
 - `src/`: Source Markdown files
