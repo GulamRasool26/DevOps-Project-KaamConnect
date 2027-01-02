@@ -9,7 +9,7 @@ A Node.js static-site builder and twelve-factor HTTP service backed by PostgreSQ
 
 ## Local Development & CI
 
-Install dependencies, lint, build HTML pages from `src/*.md`, run all 25 unit tests, and package the tarball:
+Install dependencies, lint, build HTML pages from `src/*.md`, run all 27 unit tests, and package the tarball:
 
     make ci
 
@@ -52,4 +52,29 @@ Individual targets:
 - `test/`: Node `node:test` unit tests (using fake DB pools; no live PostgreSQL required)
 - `Dockerfile` & `.dockerignore`: Non-root Alpine container build (`node:24-alpine`)
 - `compose.yaml` & `nginx.conf`: Multi-container stack (`proxy` -> `app` -> `db`) with healthchecks
+- `k8s/`: Kubernetes manifests (`db.yaml`, `site.yaml`, `staging.yaml`, `production.yaml`, `peek.yaml`)
+- `scripts/check-secrets.sh`: Verifies no `.env*` files or secret values exist in Git history
 - `Makefile` & `.github/workflows/ci.yml`: Build and CI pipeline automation
+
+## Kubernetes Multi-Environment Deployment (Staging & Production)
+
+1. Apply both environment namespaces and `ConfigMap` definitions:
+
+       kubectl apply -f k8s/staging.yaml -f k8s/production.yaml
+
+2. Generate local `.env.staging` and `.env.production` files (gitignored via `.env*`) and create each `site-db` Secret:
+
+       for e in staging production; do
+         echo "DB_PASSWORD=$(openssl rand -hex 16)" > .env.$e
+         kubectl create secret generic site-db -n $e --from-env-file=.env.$e
+       done
+
+3. Deploy the same `k8s/db.yaml`, `k8s/site.yaml` (`devops-site:1.4.0`), and `k8s/peek.yaml` manifests to both namespaces:
+
+       for e in staging production; do
+         kubectl apply -n $e -f k8s/db.yaml -f k8s/site.yaml -f k8s/peek.yaml
+       done
+
+4. Verify no credentials exist in Git history before committing:
+
+       bash scripts/check-secrets.sh
